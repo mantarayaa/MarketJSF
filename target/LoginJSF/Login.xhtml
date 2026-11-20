@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+	xmlns:p="primefaces">
+<f:view>
+	<h:head>
+		<title>Aplicación JavaServer Faces</title>
+	</h:head>
+	<h:body>
+		<h:form id="miForm">
+			<h3>Por favor, introduce tu nombre y tu contraseña (número entre 1 y 500)</h3>
+			<table>
+				<tr>
+					<td>Nombre:</td>
+					<td>
+						<h:inputText id="nombre" value="#{login.nombre}">
+							<f:validateRegex pattern="^(([a-z]|[A-Z])+[0-9]?)$" />
+						</h:inputText>
+					</td>
+					<td>
+						<h:message for="nombre" style="color:red" />
+					</td>
+				</tr>
+				<tr>
+					<td>Contraseña:</td>
+					<td>
+						<h:inputSecret id="pass" redisplay="true" value="#{login.password}">
+							<f:validateLongRange minimum="1" maximum="500" />
+							<f:ajax execute="pass" render="mensajes" />
+						</h:inputSecret>
+					</td>
+					<td>
+						<h:message for="pass" style="color:red" />
+					</td>
+				</tr>
+				<tr>
+					<!--<td>Fecha (dd/MM/yyyy):</td>
+                    <td><h:inputText id="data" value="#{login.fecha}">
+                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                    </h:inputText></td>-->
+					<td>Fecha (con PrimeFaces):</td>
+					<td>
+						<p:calendar id="fecha" value="#{login.fecha}" navigator="false" pattern="dd/MM/yyyy"
+							mode="inline">
+							<p:ajax event="dateSelect" listener="#{login.onDateSelect}" update="mensajes"></p:ajax>
+						</p:calendar>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<h3>Tipo de usuario: </h3>
+					</td>
+					<td>
+						<h:selectOneMenu id="lista" value="#{login.tipo}" converter="omnifaces.SelectItemsConverter">
+							<f:selectItems value="#{login.tipos}" />
+							<f:ajax event="change" listener="#{login.listener}" render="mensajes escogido tablaPF" />
+						</h:selectOneMenu>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<h:dataTable id="tabla" value="#{login.tipos}" var="item" border="1">
+							<f:facet name="header">Tipos de usuario:</f:facet>
+							<h:column>
+								<f:facet name="header">Código</f:facet>
+								#{item.codigo}
+							</h:column>
+							<h:column>
+								<f:facet name="header">Tipo</f:facet>
+								#{item.tipoUsu}
+							</h:column>
+							<h:column>
+								<h:commandButton value="Escoger" action="#{login.notificarSeleccion}">
+									<f:setPropertyActionListener target="#{login.tipo}" value="#{item}" />
+									<f:ajax render=":miForm:mensajes" />
+								</h:commandButton>
+							</h:column>
+						</h:dataTable>
+					</td>
+
+					<td>
+						<p:dataTable id="tablaPF" value="#{login.tipos}" var="item" selectionMode="single"
+							selection="#{login.tipo}" border="1" rowKey="#{item.codigo}">
+							<p:ajax event="rowSelect" listener="#{login.onEventSelect}"
+								update=":miForm:escogido :miForm:mensajes :miForm:lista"></p:ajax>
+							<f:facet name="header">Tipo de Usuario:</f:facet>
+							<p:column headerText="Código">#{item.codigo}</p:column>
+							<p:column headerText="Tipo">#{item.tipoUsu}</p:column>
+						</p:dataTable>
+					</td>
+					<td>
+						<h:outputText id="escogido" value="#{login.tipo}" style="color:red" />
+					</td>
+				</tr>
+			</table>
+			<p>
+				<h:commandButton value="Aceptar" action="#{login.comprobar}" />
+				<h:commandButton value="Pirata" action="error" immediate="true"
+					onclick="if (!confirm('¿Estás seguro?')) return false" />
+			</p>
+			<h:messages id="mensajes" style="color:blue" />
+		</h:form>
+	</h:body>
+</f:view>
+
+</html>

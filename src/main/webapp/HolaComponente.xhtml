@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets">
+<ui:composition>
+	<f:view>
+		<h:head>
+			<title> Aplicación JavaServer Faces </title>
+			<h:outputScript library="js" name="infoJavaScript.js" />
+		</h:head>
+		<h:body>
+			<h:form>
+				<h3> Bienvenido a JavaServer Faces,
+					<h:outputText value="#{login.nombre}" />!
+				</h3>
+				<p>Fecha:
+					<h:outputText value="#{login.fecha}" />
+				</p>
+				<h:commandButton value="Aceptar" onclick="showMessage('No está definido donde ir')">
+				</h:commandButton>
+			</h:form>
+		</h:body>
+	</f:view>
+</ui:composition>
+
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+	xmlns:p="primefaces" xmlns:ui="jakarta.faces.facelets">
+<f:view>
+	<h:head>
+		<title>Aplicación de Java Server Faces</title>
+		<h:outputScript library="js" name="infoJavaScript.js" />
+	</h:head>
+	<ui:composition template="/WEB-INF/facelets/templates/Plantilla.xhtml">
+		<ui:define name="titulo">
+			Hola
+		</ui:define>
+		<ui:define name="cuerpo">
+			<ui:include src="HolaComponente.xhtml" />
+		</ui:define>
+	</ui:composition>
+</f:view>
+
+</html>

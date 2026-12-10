@@ -37,6 +37,7 @@ dependencias a la vez.
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
+	
 	<dependencies>
 		<!--
 Jakarta Faces (JSF) - implementación Mojarra.
@@ -97,7 +98,19 @@ Faces 4.0 CDI es obligatorio.
 			<artifactId>omnifaces</artifactId>
 			<version>4.7.17</version>
 		</dependency>
+		<dependency>
+			<groupId>com.objectdb</groupId>
+			<artifactId>objectdb</artifactId>
+			<version>2.8.1</version>
+		</dependency>
 	</dependencies>
+	<repositories>
+		<repository>
+			<id>objectdb</id>
+			<name>ObjectDB Repository</name>
+			<url>https://m2.objectdb.com</url>
+		</repository>
+	</repositories>
 	<build>
 		<!--
 Sin esto el WAR se llamaría login-jsf-0.0.1-SNAPSHOT.war y la

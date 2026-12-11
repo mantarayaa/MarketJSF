@@ -1,1 +1,7 @@
 /target/
+
+# BD ObjectDB generada al arrancar (config.xml initialize="true")
+src/main/resources/products.temp*
+
+# Metadatos de Eclipse
+.metadata/

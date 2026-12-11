@@ -5,3 +5,5 @@ src/main/resources/products.temp*
 
 # Metadatos de Eclipse
 .metadata/
+src/main/resources/products.temp
+src/main/resources/products.temp$

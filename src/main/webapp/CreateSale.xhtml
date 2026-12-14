@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets" xmlns:p="primefaces">
+<ui:composition template="/WEB-INF/facelets/templates/Plantilla.xhtml">
+	<ui:define name="cuerpo">
+		<h:form id="formCrear">
+			<h:messages id="mensajes" />
+			<h:panelGrid columns="2">
+				<h:outputLabel for="titulo" value="Título:" />
+				<h:inputText id="titulo" value="#{crearVenta.titulo}" required="true"
+					requiredMessage="El título es obligatorio" />
+
+				<h:outputLabel for="descripcion" value="Descripción:" />
+				<h:inputText id="descripcion" value="#{crearVenta.descripcion}" required="true"
+					requiredMessage="La descripción es obligatoria" />
+
+				<h:outputLabel for="estado" value="Estado:" />
+				<h:selectOneMenu id="estado" value="#{crearVenta.estado}">
+					<f:selectItem itemValue="0" itemLabel="Nuevo" />
+					<f:selectItem itemValue="1" itemLabel="Como nuevo" />
+					<f:selectItem itemValue="2" itemLabel="Usado" />
+				</h:selectOneMenu>
+
+				<h:outputLabel for="precio" value="Precio (€):" />
+				<h:inputText id="precio" value="#{crearVenta.precio}" required="true"
+					requiredMessage="El precio es obligatorio" converterMessage="El precio debe ser un número"
+					validatorMessage="El precio debe ser mayor que 0">
+					<f:validateDoubleRange minimum="0.01" />
+				</h:inputText>
+
+				<h:outputLabel for="fecha" value="Fecha de publicación:" />
+				<p:datePicker id="fecha" value="#{crearVenta.fecha}" pattern="dd/MM/yyyy" required="true"
+					requiredMessage="La fecha es obligatoria" />
+
+				<h:outputLabel for="email" value="Email del vendedor:" />
+				<h:inputText id="email" value="#{crearVenta.emailVendedor}" required="true"
+					requiredMessage="El email es obligatorio" />
+			</h:panelGrid>
+			<h:commandButton value="Crear venta" action="#{crearVenta.crear}" />
+		</h:form>
+	</ui:define>
+</ui:composition>
+
+</html>

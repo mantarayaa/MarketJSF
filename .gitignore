@@ -7,3 +7,5 @@ src/main/resources/products.temp*
 .metadata/
 src/main/resources/products.temp
 src/main/resources/products.temp$
+src/main/resources/products.temp
+*.temp$

@@ -27,13 +27,11 @@ public class ConsultaVentasBean {
 			String texto = (titulo == null) ? "" : titulo.trim();
 			ventas = facadeBean.getFacade().getPublishedSales(texto, new Date());
 			if (ventas.isEmpty()) {
-				ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO,
-						"No hay ofertas para \"" + texto + "\"", null));
+				ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "No hay ofertas para \"" + texto + "\"", null));
 			}
 		} catch (RuntimeException e) {
 			ventas = new ArrayList<>();
-			ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
-					"Error al consultar las ventas: " + e.getMessage(), null));
+			ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error al consultar las ventas: " + e.getMessage(), null));
 		}
 	}
 

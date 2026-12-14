@@ -18,7 +18,7 @@
 				<p:column headerText="Precio (€)">#{s.price}</p:column>
 				<p:column headerText="Fecha">
 					<h:outputText value="#{s.publicationDate}">
-						<f:convertDateTime pattern="dd/MM/yyyy" />
+						<f:convertDateTime pattern="dd/MM/yyyy" timeZone="Europe/Madrid" />
 					</h:outputText>
 				</p:column>
 				<p:column headerText="Vendedor">#{s.seller.name}</p:column>

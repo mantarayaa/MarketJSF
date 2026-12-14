@@ -1,0 +1,90 @@
+Extracto de consola_tomcat.log (Tomcat de pruebas, puerto 8081; ejecucion con D1 corregido)
+
+## J01
+(sin lineas de la logica de negocio)
+
+## J02
+>> FacadeBean: creando la lógica de negocio
+Read from config.xml: 	 businessLogicLocal=true	 databaseLocal=true	 dataBaseInitialized=true
+Operation failed
+DataAccess opened => isDatabaseLocal: true
+Db initialized
+DataAccess created => isDatabaseLocal: true isDatabaseInitialized: true
+DataAcess closed
+DataAccess opened => isDatabaseLocal: true
+>> DataAccess: getProducts=> from= 
+DataAcess closed
+
+## J03
+DataAccess opened => isDatabaseLocal: true
+>> DataAccess: getProducts=> from= iphone
+DataAcess closed
+
+## J04
+DataAccess opened => isDatabaseLocal: true
+>> DataAccess: getProducts=> from= zzz
+DataAcess closed
+
+## J05
+(sin lineas de la logica de negocio)
+
+## J06
+DataAccess opened => isDatabaseLocal: true
+>> DataAccess: createSale=> title= camisa blanca seller=seller1@gmail.com
+sale stored 9;camisa blanca;10.0 seller1@gmail.com;Aitor Fernandez[1;futbol baloia;2.0, 2;salomon mendiko botak;2.0, 3;samsung 42" telebista;1.0, 9;camisa blanca;10.0]
+DataAcess closed
+
+## J07
+DataAccess opened => isDatabaseLocal: true
+>> DataAccess: getProducts=> from= camisa
+DataAcess closed
+
+## J08
+DataAccess opened => isDatabaseLocal: true
+>> DataAccess: createSale=> title= camisa blanca seller=seller1@gmail.com
+
+## J09
+DataAccess opened => isDatabaseLocal: true
+>> DataAccess: createSale=> title= pantalon negro seller=seller1@gmail.com
+
+## J10
+DataAccess opened => isDatabaseLocal: true
+>> DataAccess: createSale=> title= pantalon negro seller=noexiste@x.com
+DataAcess closed
+
+## J11a
+(sin lineas de la logica de negocio)
+
+## J11b
+(sin lineas de la logica de negocio)
+
+## J12
+(sin lineas de la logica de negocio)
+
+## J13
+DataAccess opened => isDatabaseLocal: true
+>> DataAccess: getProducts=> from= camisa
+DataAcess closed
+
+## J14a
+DataAccess opened => isDatabaseLocal: true
+>> DataAccess: createSale=> title= bicicleta futura seller=seller1@gmail.com
+sale stored 10;bicicleta futura;10.0 seller1@gmail.com;Aitor Fernandez[1;futbol baloia;2.0, 2;salomon mendiko botak;2.0, 3;samsung 42" telebista;1.0, 9;camisa blanca;10.0, 10;bicicleta futura;10.0]
+DataAcess closed
+
+## J14b
+DataAccess opened => isDatabaseLocal: true
+>> DataAccess: getProducts=> from= bicicleta
+DataAcess closed
+
+## J15
+=== REINICIO con initialize=false (linea anadida por el script) ===
+>> FacadeBean: creando la lógica de negocio
+Read from config.xml: 	 businessLogicLocal=true	 databaseLocal=true	 dataBaseInitialized=false
+DataAccess opened => isDatabaseLocal: true
+DataAccess created => isDatabaseLocal: true isDatabaseInitialized: false
+DataAcess closed
+DataAccess opened => isDatabaseLocal: true
+>> DataAccess: getProducts=> from= camisa
+DataAcess closed
+

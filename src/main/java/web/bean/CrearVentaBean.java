@@ -1,8 +1,6 @@
 package web.bean;
 
-import java.util.ArrayList;
 import java.util.Date;
-import java.util.List;
 
 import domain.Sale;
 import exceptions.*;
@@ -12,7 +10,7 @@ import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
-@Named("crearVentas")
+@Named("crearVenta")
 @RequestScoped
 public class CrearVentaBean {
 
@@ -29,13 +27,13 @@ public class CrearVentaBean {
 	public void crear() {
 		FacesContext ctx = FacesContext.getCurrentInstance();
 		try {
-			Sale s = facadeBean.getFacade().createSale(titulo, emailVendedor, estado, estado, fecha, descripcion, null);
+			Sale s = facadeBean.getFacade().createSale(titulo, descripcion, estado, precio, fecha, emailVendedor, null);
 			
 			if (s == null) {
-				ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "No existe ningun vendedor con el correo \"" + emailVendedor + "\"", null));
+				ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "No existe ningun vendedor con el correo \"" + emailVendedor + "\"", null));
 			}
 			else{
-				ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "La venta se ha creado con exito" + "\"", null));
+				ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Venta creada: " + s.getTitle(), null));
 			}
 		} catch (ParamNullException | MustBeLaterThanTodayException | SaleAlreadyExistException e) {
 			ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, e.getMessage(), null));

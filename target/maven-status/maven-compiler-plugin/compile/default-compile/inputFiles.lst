@@ -1,4 +1,16 @@
+C:\Users\gorka\Documents\GitHub\MarketJSF\src\main\java\businessLogic\BLFacade.java
+C:\Users\gorka\Documents\GitHub\MarketJSF\src\main\java\businessLogic\BLFacadeImplementation.java
+C:\Users\gorka\Documents\GitHub\MarketJSF\src\main\java\configuration\UtilDate.java
+C:\Users\gorka\Documents\GitHub\MarketJSF\src\main\java\dataAccess\HibernateDataAccess.java
+C:\Users\gorka\Documents\GitHub\MarketJSF\src\main\java\dataAccess\JPAUtil.java
+C:\Users\gorka\Documents\GitHub\MarketJSF\src\main\java\domain\Sale.java
+C:\Users\gorka\Documents\GitHub\MarketJSF\src\main\java\domain\Seller.java
+C:\Users\gorka\Documents\GitHub\MarketJSF\src\main\java\exceptions\FileNotUploadedException.java
+C:\Users\gorka\Documents\GitHub\MarketJSF\src\main\java\exceptions\MustBeLaterThanTodayException.java
+C:\Users\gorka\Documents\GitHub\MarketJSF\src\main\java\exceptions\ParamNullException.java
+C:\Users\gorka\Documents\GitHub\MarketJSF\src\main\java\exceptions\SaleAlreadyExistException.java
 C:\Users\gorka\Documents\GitHub\MarketJSF\src\main\java\web\bean\ConsultaVentasBean.java
+C:\Users\gorka\Documents\GitHub\MarketJSF\src\main\java\web\bean\CrearVentaBean.java
 C:\Users\gorka\Documents\GitHub\MarketJSF\src\main\java\web\bean\FacadeBean.java
 C:\Users\gorka\Documents\GitHub\MarketJSF\src\main\java\web\bean\LoginBean.java
 C:\Users\gorka\Documents\GitHub\MarketJSF\src\main\java\web\bean\TipoUsuario.java

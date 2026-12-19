@@ -66,11 +66,6 @@ Incluirla en el WAR provocaría clases duplicadas.
 			<artifactId>jakarta.enterprise.cdi-api</artifactId>
 			<version>${cdi.version}</version>
 		</dependency>
-		<dependency>
-			<groupId>1.0</groupId>
-			<artifactId>Market26</artifactId>
-			<version>0.0.1-SNAPSHOT</version>
-		</dependency>
 		<!--
 Implementación de CDI (Weld). Tomcat tampoco trae CDI, y desde
 Faces 4.0 CDI es obligatorio.

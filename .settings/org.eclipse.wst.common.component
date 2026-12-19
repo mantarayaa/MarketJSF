@@ -13,7 +13,7 @@
 		<wb-resource deploy-path="/WEB-INF/classes"
 			source-path="/src/main/resources" />
 
-		<property name="java-output-path" value="/LoginJSF/target/classes" />
+		<property name="java-output-path" value="/MarketJSF/target/classes" />
 		<property name="context-root" value="MarketJSF" />
 
 	</wb-module>

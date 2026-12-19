@@ -1,0 +1,17 @@
+domain\Sale.class
+exceptions\ParamNullException.class
+configuration\UtilDate.class
+exceptions\SaleAlreadyExistException.class
+web\bean\FacadeBean.class
+web\bean\CrearVentaBean.class
+businessLogic\BLFacade.class
+web\bean\TipoUsuarioConverter.class
+dataAccess\HibernateDataAccess.class
+businessLogic\BLFacadeImplementation.class
+web\bean\TipoUsuario.class
+exceptions\FileNotUploadedException.class
+web\bean\LoginBean.class
+domain\Seller.class
+web\bean\ConsultaVentasBean.class
+dataAccess\JPAUtil.class
+exceptions\MustBeLaterThanTodayException.class
